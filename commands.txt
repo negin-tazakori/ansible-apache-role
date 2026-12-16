@@ -1,0 +1,19 @@
+Commands:
+
+1. ansible-galaxy init apache-role
+Create empty ansible role
+
+2. ansible all -i inventory -m ping
+Check ansible can connet to target host
+
+3. ansible-playbook -i inventory apache.yml
+Run apache role
+
+When ansible-playbook is executed, Ansible automatically find the role and runs the tasks defined in the role.
+
+Tasks are placed in tasks/main.yml
+Handlers are placed in handlers/main.yml
+Default variables are placed in defaults/main.yml
+Variables for Debian and RedHat are placed in vars/main.yml
+Apache configuration is place in templates/apache.conf.j2
+

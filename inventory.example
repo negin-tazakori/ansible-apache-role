@@ -1,0 +1,3 @@
+[hosts]
+ubuntu ansible_host= your ubuntu IP
+redhat ansible_host= your redhat IP

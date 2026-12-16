@@ -1,0 +1,41 @@
+- name: Update packages on Debian
+  apt: 
+    update_cache: true
+  when: ansible_os_family == "Debian"
+
+
+- name: Update packages on RedHat
+  yum: 
+    update_cache: true
+  when: ansible_os_family == "RedHat"
+
+
+- name: Install Apache 
+  package:
+    name: "{{ apache_packages[ansible_os_family] }}"
+    state: present
+
+
+- name: Deploy Apache configuration
+  template:
+    src: apache.conf.j2
+    dest: "{{ apache_config_files[ansible_os_family] }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart Apache
+
+
+- name: Enable Apache configuration on Debian
+  command:
+    cmd: a2enconf apache
+  when: ansible_os_family == "Debian"
+  notify: Restart Apache
+
+
+- name: Start and enable Apache
+  service:
+    name: "{{ apache_services[ansible_os_family] }}" 
+    state: started
+    enabled: yes
+    

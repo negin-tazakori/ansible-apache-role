@@ -1,0 +1,11 @@
+apache_packages:
+  Debian: apache2
+  RedHat: httpd
+
+apache_services: 
+  Debian: apache2
+  RedHat: httpd
+
+apache_config_files:
+  Debian: /etc/apache2/conf-available/apache.conf
+  RedHat: /etc/httpd/conf.d/apache.conf
